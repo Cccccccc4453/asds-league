@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>American Super Dirt Series — BeamNG Sprint Car League</title>
+<meta name="description" content="American Super Dirt Series is a BeamNG.drive dirt sprint car league: four divisions, eight race nights. Click the server IP to connect, join the Discord, check the schedule and standings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0d'/%3E%3Cpath d='M4 28 L14 4 H20 L10 28 Z' fill='%23ff5a1f'/%3E%3Cpath d='M14 28 L24 4 H30 L20 28 Z' fill='%23f2f0ec'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg-2:#0c0d10; --panel:#131519; --panel-2:#171a1f;
+  --line:#22252c; --line-2:#2e323b;
+  --text:#f2f0ec; --muted:#8f949e; --dim:#676c76;
+  --accent:#ff5a1f; --accent-2:#ff7a3d; --ink:#0b0c0e;
+  --font-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
+  --container:1200px; --header-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+[hidden]{display:none !important}
+ul,ol{list-style:none}
+::selection{background:var(--accent);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#24272e;border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#343842}
+::-webkit-scrollbar-corner{background:var(--bg)}
+.stand-scroll::-webkit-scrollbar{height:8px}
+.stand-scroll::-webkit-scrollbar-thumb{border:0;background:#2a2e36}
+.wrap{width:min(100% - 40px,var(--container));margin-inline:auto}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem/1 var(--font-display);letter-spacing:.09em;text-transform:uppercase;padding:.85em 1.5em;border-radius:4px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.btn .arw{font-family:var(--font-mono);font-weight:600;font-size:.9em;transition:transform .2s}
+.btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 10px 30px -12px rgba(255,90,31,.55)}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-discord{background:#5865f2;color:#fff;box-shadow:0 10px 30px -12px rgba(88,101,242,.6)}
+.btn-discord:hover{background:#6b77f5;transform:translateY(-2px)}
+.btn.sm{padding:.62em 1.05em;font-size:.8rem}
+
+/* ---------- server ip button ---------- */
+.ip-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:8px;border:1px solid rgba(255,90,31,.5);background:linear-gradient(180deg,rgba(255,90,31,.12),rgba(255,90,31,.04));cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.ip-btn:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 16px 40px -18px rgba(255,90,31,.5)}
+.ip-btn:active{transform:translateY(0)}
+.ip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ip-ico{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--accent);color:var(--ink);transition:background .2s}
+.ip-ico svg{width:20px;height:20px}
+.ip-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.ip-label{font:700 .6rem/1.45 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);transition:color .2s}
+.ip-addr{font:700 clamp(1.1rem,2.1vw,1.4rem)/1.2 var(--font-mono);letter-spacing:.01em;color:var(--text);overflow-wrap:anywhere}
+.ip-cta{flex:none;font:700 .66rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);border:1px solid var(--line-2);border-radius:999px;padding:10px 13px;background:rgba(0,0,0,.28);transition:background .2s,color .2s,border-color .2s;margin-left:auto}
+.ip-btn:hover .ip-cta{border-color:var(--accent);color:var(--accent)}
+.ip-btn.copied{border-color:#63d68a;background:linear-gradient(180deg,rgba(99,214,138,.14),rgba(99,214,138,.04))}
+.ip-btn.copied .ip-ico{background:#63d68a}
+.ip-btn.copied .ip-label{color:#63d68a}
+.ip-btn.copied .ip-cta{border-color:#63d68a;color:#63d68a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:80;width:max-content;background:#131519;border:1px solid #63d68a;color:var(--text);padding:12px 18px;border-radius:999px;font:600 .72rem/1.3 var(--font-mono);letter-spacing:.05em;box-shadow:0 20px 50px -12px rgba(0,0,0,.85);transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);display:flex;align-items:center;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.site-header.scrolled{background:rgba(10,11,13,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand svg{width:24px;height:24px;flex:none}
+.brand-name{display:block;font:italic 800 1.45rem/1 var(--font-display);letter-spacing:.03em}
+.brand-name span{color:var(--accent)}
+.brand-sub{display:block;margin-top:2px;font:600 .52rem/1.3 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+.nav a{position:relative;font:600 .7rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 0;transition:color .2s}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav .nav-join{display:none;color:#8f9bff}
+.nav .nav-admin{color:var(--accent)}
+.nav .nav-admin::after{background:var(--accent)}
+.nav .nav-join::after{display:none}
+.nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--line-2);border-radius:5px;position:relative;flex:none}
+.nav-toggle span{position:absolute;left:11px;right:11px;height:2px;background:var(--text);transition:transform .25s,opacity .25s}
+.nav-toggle span:nth-child(1){top:13px}.nav-toggle span:nth-child(2){top:19px}.nav-toggle span:nth-child(3){top:25px}
+.site-header.menu-open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.site-header.menu-open .nav-toggle span:nth-child(2){opacity:0}
+.site-header.menu-open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:calc(var(--header-h) + clamp(40px,7vh,84px)) 0 clamp(48px,7vh,80px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(900px 540px at 82% 6%,rgba(255,90,31,.17),transparent 62%),
+  radial-gradient(700px 500px at 6% 100%,rgba(255,90,31,.06),transparent 60%),
+  linear-gradient(180deg,#0c0d10 0%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 1px,transparent 1px 96px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%);mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%)}
+#speed{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 42%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 42%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero-copy{max-width:820px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 .66rem/1 var(--font-mono);letter-spacing:.17em;text-transform:uppercase;color:#cfd2d8;border:1px solid var(--line-2);background:rgba(255,255,255,.03);padding:9px 13px;border-radius:999px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}70%{box-shadow:0 0 0 9px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+.hero h1{margin:26px 0 22px;text-transform:uppercase;font-weight:400}
+.hero .l1{display:block;font:italic 900 clamp(3.7rem,min(10.6vw,17.5vh),8.8rem)/.84 var(--font-display);letter-spacing:.008em;color:var(--text)}
+.hero .l2{display:flex;align-items:center;gap:14px;margin-top:16px;font:700 clamp(.95rem,2vw,1.55rem)/1 var(--font-display);letter-spacing:.17em;color:#c9ccd3}
+.hero .l2 .sl{color:var(--accent);font-style:italic;letter-spacing:-.02em;font-weight:900}
+.lede{max-width:56ch;color:#a6aab3;font-size:1.03rem;line-height:1.7}
+.lede strong{color:var(--text);font-weight:600}
+.hero-connect{display:flex;flex-direction:column;gap:12px;margin-top:30px;max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;margin-top:42px;border-top:1px solid var(--line);padding-top:22px;max-width:580px}
+.stat{flex:1;min-width:0}
+.stat + .stat{padding-left:20px;margin-left:20px;border-left:1px solid var(--line)}
+.stat b{display:block;font:italic 800 2rem/1 var(--font-display);letter-spacing:.01em}
+.stat span{display:block;margin-top:7px;font:600 .58rem/1.4 var(--font-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+.next-card{background:var(--panel);border:1px solid rgba(255,90,31,.42);border-radius:8px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(255,90,31,.3),0 24px 60px -30px rgba(0,0,0,.8)}
+.hazard{height:7px;background:repeating-linear-gradient(-45deg,var(--accent) 0 10px,#15171b 10px 20px)}
+.next-body{padding:22px 24px 24px}
+.next-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.next-label{font:700 .66rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.next-round{font:700 .64rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);padding:5px 9px;border-radius:3px;white-space:nowrap}
+.next-track{margin-top:18px;font:italic 800 clamp(2rem,3.2vw,2.7rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.next-sub{margin-top:9px;font:500 .76rem/1.6 var(--font-mono);color:var(--muted);letter-spacing:.02em}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd-box{background:#0c0d10;border:1px solid var(--line);border-radius:5px;padding:13px 4px 10px;text-align:center}
+.cd-num{font:700 1.75rem/1 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.cd-lab{margin-top:7px;font:600 .56rem/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.next-progress{margin-top:20px}
+.np-row{display:flex;justify-content:space-between;font:600 .62rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.np-pct{color:var(--accent)}
+.np-bar{height:4px;background:#1c1f25;border-radius:99px;margin-top:9px;overflow:hidden}
+.np-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s ease}
+.next-foot{margin-top:16px;padding-top:14px;border-top:1px dashed #262932;font-size:.8rem;color:var(--muted)}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:ticker 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;gap:34px;padding:14px 34px 14px 0;white-space:nowrap}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;font:700 .84rem/1 var(--font-display);letter-spacing:.13em;text-transform:uppercase;color:#c9ccd3}
+.ticker-item::before{content:"";width:6px;height:6px;background:var(--accent);transform:rotate(45deg);flex:none}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(76px,10vw,124px) 0;position:relative}
+.section.alt{background:linear-gradient(180deg,#0c0d10,#0b0c0f);border-block:1px solid #17191e}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 40px;margin-bottom:clamp(34px,4.5vw,52px)}
+.sec-kicker{display:flex;align-items:center;gap:12px;font:700 .66rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.sec-kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+.sec-title{margin-top:14px;font:italic 900 clamp(2.5rem,5.2vw,4.1rem)/.92 var(--font-display);text-transform:uppercase;letter-spacing:.005em}
+.sec-aside{max-width:38ch;color:var(--muted);font-size:.88rem;line-height:1.65;padding-bottom:6px}
+
+/* ---------- schedule ---------- */
+.sched-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.round-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;min-height:206px;transition:transform .25s,border-color .25s,background .25s}
+.round-card:hover{transform:translateY(-3px);border-color:#353a45}
+.round-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rnum{font:700 .68rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.badge{font:700 .6rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:3px;white-space:nowrap}
+.badge.final{color:#9aa0aa;border:1px solid var(--line)}
+.badge.next{background:var(--accent);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.badge.next i{width:5px;height:5px;border-radius:50%;background:var(--ink);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.badge.upcoming{color:var(--muted);border:1px solid var(--line)}
+.rc-body{margin:16px 0 18px}
+.track{font:italic 800 1.5rem/1.02 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.ename{margin-top:6px;color:var(--muted);font-size:.84rem}
+.rdate{margin-top:10px;font:500 .68rem/1.6 var(--font-mono);color:var(--dim);letter-spacing:.03em}
+.round-card .foot{margin-top:auto;padding-top:12px;border-top:1px dashed #262932;display:flex;align-items:center;min-height:37px}
+.winner{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:#d6d3cc}
+.winner::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.dots{display:inline-flex;align-items:center;gap:5px;font:600 .62rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.dots span{margin-left:5px}
+.round-card.is-next{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,90,31,.11),rgba(255,90,31,.02) 55%),var(--panel);box-shadow:0 0 0 1px rgba(255,90,31,.22),0 18px 50px -22px rgba(255,90,31,.4)}
+.round-card.is-next .track{color:#fff}
+.round-card.is-next .rdate{color:#c9a999}
+.sched-note{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font:500 .68rem/1.6 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.sched-note span::before{content:"// ";color:var(--accent)}
+
+/* ---------- standings ---------- */
+.stand-top{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.stand-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);font:600 .68rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.02);transition:background .2s,color .2s,border-color .2s}
+.tab:hover{color:var(--text);border-color:#3c414c}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.tab .tdot{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tab[aria-pressed="true"] .tdot{background:var(--ink)}
+.stand-meta{font:500 .66rem/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:right}
+.stand-wrap{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stand-scroll{overflow-x:auto}
+table.stand{width:100%;min-width:780px;border-collapse:collapse}
+.stand th{font:600 .62rem/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:15px 16px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;background:#101216;font-weight:600}
+.stand th.r,.stand td.r{text-align:right}
+.stand td{padding:11px 16px;border-bottom:1px solid #191b20;vertical-align:middle;white-space:nowrap}
+.stand tbody tr{animation:rowIn .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stand tbody tr:last-child td{border-bottom:0}
+.stand tbody tr:hover td{background:#171a20}
+.stand tr.p1{background:linear-gradient(90deg,rgba(255,90,31,.11),rgba(255,90,31,.03) 55%,rgba(255,90,31,0) 78%)}
+.stand tr.p1 td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.pos{font:700 .8rem/1 var(--font-mono);color:var(--dim)}
+.p1 .pos{color:var(--accent)}
+.p2 .pos{color:var(--text)}
+.p3 .pos{color:#d8a06d}
+.drv{display:flex;align-items:center;gap:12px}
+.drv-num{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 6px;border-radius:4px;background:rgba(255,90,31,.08);border:1px solid rgba(255,90,31,.32);color:var(--accent);font:700 .7rem/1 var(--font-mono)}
+.drv-name{font-weight:600;font-size:.94rem;color:var(--text)}
+.team{font-size:.85rem;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 .64rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#b6bac2}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.pts{font:700 .92rem/1 var(--font-mono)}
+.gap{font:500 .8rem/1 var(--font-mono);color:var(--muted)}
+.col-stat{color:#b6bac2;font-family:var(--font-mono);font-size:.82rem}
+
+/* ---------- classes ---------- */
+.class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.class-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px 22px 22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.class-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.class-card::after{content:attr(data-idx);position:absolute;top:10px;right:14px;font:italic 900 4.4rem/1 var(--font-display);color:rgba(255,255,255,.05);pointer-events:none}
+.class-card:hover{transform:translateY(-4px);border-color:#363b46}
+.class-tag{display:inline-flex;align-items:center;gap:8px;font:700 .6rem/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.class-tag::before{content:"";width:14px;height:2px;background:var(--c)}
+.class-name{margin-top:12px;font:italic 800 1.9rem/1 var(--font-display);text-transform:uppercase}
+.class-tagline{margin-top:7px;font:600 .8rem/1.4 var(--font-mono);color:var(--muted)}
+.class-desc{margin-top:14px;font-size:.87rem;line-height:1.62;color:#a3a7b0;flex:1}
+.class-cars{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.55;color:#b6bac2}
+.class-cars b{display:block;margin-bottom:3px;font:600 .6rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.class-specs{margin-top:12px;display:grid}
+.class-specs div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed #1f2229;font-size:.78rem}
+.class-specs dt{font:600 .6rem/1.7 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);flex:none}
+.class-specs dd{color:#cfd2d8;font-weight:500;text-align:right}
+
+/* ---------- rules ---------- */
+.rules-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.format-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 26px 22px;position:sticky;top:calc(var(--header-h) + 20px)}
+.format-k{font:700 .62rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.format-h{margin-top:12px;font:italic 800 1.7rem/1 var(--font-display);text-transform:uppercase}
+.timeline{margin-top:14px}
+.tl-item{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed #22252c}
+.tl-item:last-child{border-bottom:0;padding-bottom:2px}
+.tl-time{font:700 .74rem/1.6 var(--font-mono);color:var(--accent);white-space:nowrap}
+.tl-title{font:800 1.08rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em}
+.tl-desc{margin-top:4px;font-size:.85rem;color:var(--muted);line-height:1.55}
+.rules-k{font:700 .62rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.rule-list{margin-top:8px}
+.rule{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:18px 0;border-bottom:1px dashed #22252c}
+.rule:last-child{border-bottom:0;padding-bottom:0}
+.rule-num{font:italic 900 1.5rem/1.05 var(--font-display);color:var(--accent)}
+.rule-title{font:800 1.12rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.06em}
+.rule-text{margin-top:5px;font-size:.87rem;line-height:1.62;color:#a3a7b0}
+
+/* ---------- join / connect ---------- */
+.connect-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.connect-card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:30px 26px 26px;overflow:hidden}
+.connect-card.server{border-color:rgba(255,90,31,.45);background:radial-gradient(560px 280px at 92% 0%,rgba(255,90,31,.13),transparent 65%),linear-gradient(180deg,#14161b,#0f1115)}
+.connect-card.discord{background:radial-gradient(560px 280px at 92% 0%,rgba(88,101,242,.15),transparent 65%),linear-gradient(180deg,#14161b,#0f1115)}
+.connect-card .hazard{position:absolute;top:0;left:0;right:0}
+.cc-k{display:inline-flex;align-items:center;gap:10px;font:700 .64rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.cc-k::before{content:"";width:20px;height:1px;background:currentColor}
+.discord .cc-k{color:#8f9bff}
+.cc-h{margin-top:14px;font:italic 800 clamp(1.65rem,2.4vw,2.15rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.005em}
+.cc-p{margin-top:12px;color:#a3a7b0;font-size:.9rem;line-height:1.65;max-width:52ch}
+.connect-card .ip-btn{margin-top:20px}
+.connect-card .chips{margin-top:22px}
+.cc-steps{margin-top:22px;display:grid;gap:14px}
+.cc-step{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:.86rem;line-height:1.55;color:var(--muted)}
+.cc-step b{color:var(--text);font-weight:600}
+.cc-step .n{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,90,31,.45);color:var(--accent);font:700 .62rem/1 var(--font-mono);margin-top:1px}
+.discord .cc-step .n{border-color:rgba(143,155,255,.5);color:#8f9bff}
+.cc-foot{margin-top:auto;padding-top:24px}
+.cc-foot .btn{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip-req{padding:7px 11px;border:1px solid var(--line-2);border-radius:999px;font:600 .62rem/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:#b9bdc4;background:rgba(255,255,255,.02)}
+
+/* ---------- page head (sub-pages) ---------- */
+
+.section.tight{padding-top:clamp(32px,4.4vw,52px)}
+
+/* ---------- home explore cards ---------- */
+.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.explore-card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px 22px 22px;transition:transform .25s,border-color .25s,background .25s}
+.explore-card:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.55);background:linear-gradient(180deg,rgba(255,90,31,.07),rgba(255,90,31,0) 55%),var(--panel)}
+.ex-k{font:700 .62rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.ex-h{font:italic 800 1.7rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.ex-p{font-size:.87rem;line-height:1.62;color:#a3a7b0;flex:1}
+.ex-go{font:700 .68rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-top:4px}
+.explore-card:hover .ex-go{color:var(--accent)}
+.sched-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+
+/* ---------- admin (admin.html) ---------- */
+.admin-card{max-width:940px;margin:0 auto;background:#0e1013;border:1px solid var(--line-2);border-radius:10px;display:flex;flex-direction:column}
+.admin-gate{padding:30px 26px 34px;display:flex;flex-direction:column;gap:16px;max-width:460px}
+.admin-gate[hidden]{display:none}
+.admin-note{font-size:.9rem;line-height:1.65;color:var(--muted)}
+.admin-gate-form{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.admin-gate-form .af{width:100%}
+.admin-err{font:600 .7rem/1.4 var(--font-mono);color:#ff6b6b}
+.admin-body{display:flex;flex-direction:column;min-height:0}
+.admin-body[hidden]{display:none}
+.admin-tabs{display:flex;gap:6px;padding:14px 22px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.atab{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);font:600 .64rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.atab:hover{color:var(--text);border-color:#3c414c}
+.atab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.admin-panes{padding:20px 22px 28px}
+.apane{display:flex;flex-direction:column;gap:14px}
+.apane[hidden]{display:none}
+.af{display:flex;flex-direction:column;gap:6px;min-width:0}
+.af > span{font:600 .6rem/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.inp{width:100%;background:#0a0b0e;border:1px solid var(--line-2);border-radius:5px;padding:9px 10px;color:var(--text);font:500 .84rem/1.4 var(--font-body);transition:border-color .2s,box-shadow .2s}
+.inp:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,31,.16)}
+.inp::placeholder{color:#565b66}
+textarea.inp{resize:vertical;min-height:120px;font-family:var(--font-mono);font-size:.78rem;line-height:1.6}
+select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f949e' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 7px;padding-right:28px;cursor:pointer}
+.admin-hint{font-size:.8rem;line-height:1.6;color:var(--muted)}
+.admin-hint b{color:#c9ccd3;font-weight:600}
+.ed-list{display:flex;flex-direction:column;gap:10px}
+.ed-row{background:#0b0c0f;border:1px solid var(--line);border-radius:7px;padding:12px 12px 13px;display:flex;flex-direction:column;gap:10px}
+.ed-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ed-num{font:700 .64rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ed-del{font:600 .6rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:5px 8px;border:1px solid transparent;border-radius:4px;transition:color .2s,border-color .2s}
+.ed-del:hover{color:#ff6b6b;border-color:rgba(255,107,107,.4)}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af-row.c3w{grid-template-columns:1.35fr .55fr 1fr}
+.af-row.c4{grid-template-columns:1.5fr .7fr .6fr .7fr}
+.data-block{background:#0b0c0f;border:1px solid var(--line);border-radius:7px;padding:16px 16px 15px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.data-block h3{font:800 1.05rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em}
+.data-block p{font-size:.82rem;line-height:1.6;color:var(--muted)}
+.data-block code{font-family:var(--font-mono);font-size:.76rem;color:#c9ccd3}
+.file-btn{position:relative;overflow:hidden}
+.admin-foot{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:13px 22px;border-top:1px solid var(--line);background:rgba(11,12,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 10px 10px;box-shadow:0 -14px 34px -20px rgba(0,0,0,.9)}
+.admin-status{flex:1;min-width:0;font:500 .66rem/1.45 var(--font-mono);letter-spacing:.03em;color:var(--muted)}
+.admin-status.err{color:#ff8080}
+.admin-status.ok{color:#7fe0a2}
+.admin-status.warn{color:#ffd166}
+.foot-admin{color:var(--accent) !important}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 32px;background:#090a0c}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;font:600 .66rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot-links a{transition:color .2s}
+.foot-links a:hover{color:var(--accent)}
+.foot-bottom{margin-top:26px;padding-top:20px;border-top:1px solid #16181d;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:.75rem;color:var(--dim)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .sched-grid{grid-template-columns:repeat(2,1fr)}
+  .class-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .nav-toggle{display:block}
+  .header-cta{margin-left:auto}
+  .nav{display:none;position:absolute;top:var(--header-h);left:0;right:0;background:#0b0c0e;border-bottom:1px solid var(--line);box-shadow:0 30px 50px -10px rgba(0,0,0,.7);padding:10px 20px 22px;flex-direction:column;align-items:stretch;gap:0;margin-left:0}
+  .site-header.menu-open .nav{display:flex}
+  .site-header.menu-open{background:rgba(10,11,13,.96)}
+  .nav a{display:block;padding:15px 2px;font-size:.8rem;border-bottom:1px solid #17191e}
+  .nav a::after{display:none}
+  .nav a.active{color:var(--accent)}
+  .hero-grid{grid-template-columns:1fr}
+  .next-card{max-width:560px}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-aside{text-align:left;max-width:56ch}
+  .rules-grid{grid-template-columns:1fr}
+  .format-card{position:static}
+  .connect-grid{grid-template-columns:1fr}
+  .explore-grid{grid-template-columns:1fr}
+  .stand-meta{text-align:left}
+}
+@media (max-width:760px){
+  .sched-grid.cols-3{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .col-team{display:none}
+  table.stand{min-width:620px}
+}
+@media (max-width:600px){
+  .wrap{width:min(100% - 32px,var(--container))}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 0}
+  .stat + .stat{padding-left:0;margin-left:0;border-left:0}
+  .stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .header-cta{display:none}
+  .nav .nav-join{display:block;color:var(--accent);border-bottom:0}
+  .sched-grid{grid-template-columns:1fr}
+  .class-grid{grid-template-columns:1fr}
+  .round-card{min-height:0}
+  .cd-num{font-size:1.5rem}
+  .tl-item{grid-template-columns:76px 1fr;gap:12px}
+  .rule{grid-template-columns:38px 1fr}
+  .brand-sub{letter-spacing:.14em}
+  .admin-foot{flex-wrap:wrap}
+  .admin-status{flex-basis:100%}
+  .af-row.c4{grid-template-columns:1fr 1fr 1fr}
+  .af-row.c4 .af:first-child{grid-column:1 / -1}
+  .af-row.c3w{grid-template-columns:1.2fr .55fr 1fr}
+  .admin-panes{padding:16px 16px 22px}
+  .admin-head,.admin-tabs,.admin-foot{padding-left:16px;padding-right:16px}
+}
+@media (max-width:480px){
+  .col-pod{display:none}
+  table.stand{min-width:520px}
+  .next-body{padding:18px 18px 20px}
+  .ip-btn{flex-wrap:wrap;row-gap:12px}
+  .ip-text{flex:1 1 calc(100% - 56px)}
+  .ip-cta{margin-left:56px;flex:1 1 auto;text-align:center}
+  .connect-card{padding:28px 18px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none}
+  .ticker{overflow-x:auto}
+}
+
+/* ---------- admin drawer ---------- */
+.admin{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end}
+.admin-backdrop{position:absolute;inset:0;background:rgba(5,6,8,.74);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:admFade .25s ease both}
+.admin-panel{position:relative;width:min(100%,560px);height:100%;background:#0e1013;border-left:1px solid var(--line-2);display:flex;flex-direction:column;box-shadow:-30px 0 80px -20px rgba(0,0,0,.85);animation:admSlide .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes admFade{from{opacity:0}to{opacity:1}}
+@keyframes admSlide{from{transform:translateX(44px);opacity:0}to{transform:none;opacity:1}}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px 16px;border-bottom:1px solid var(--line);flex:none}
+.admin-k{font:700 .58rem/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.admin-title{margin-top:7px;font:italic 800 1.75rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.admin-x{width:36px;height:36px;border:1px solid var(--line-2);border-radius:6px;font-size:1rem;line-height:1;color:var(--muted);flex:none;transition:border-color .2s,color .2s}
+.admin-x:hover{border-color:var(--accent);color:var(--accent)}
+.admin-gate{padding:26px 22px;display:flex;flex-direction:column;gap:16px;max-width:420px}
+.admin-note{font-size:.88rem;line-height:1.65;color:var(--muted)}
+.admin-gate-form{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.admin-gate-form .af{width:100%}
+.admin-err{font:600 .7rem/1.4 var(--font-mono);color:#ff6b6b}
+.admin-body{flex:1;display:flex;flex-direction:column;min-height:0}
+.admin-tabs{display:flex;gap:6px;padding:12px 22px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.admin-panes{flex:1;overflow-y:auto;padding:18px 22px 26px}
+.admin-foot{flex:none;display:flex;align-items:center;gap:10px;padding:13px 22px;border-top:1px solid var(--line);background:#0b0c0f}
+
+.admin-foot{position:static;border-radius:0;padding-bottom:78px}
+/* keep the admin footer clear of fixed badges (Netlify "Powered by" pill sits in the bottom-right corner) */
+.admin-foot .btn{position:relative;z-index:2}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="American Super Dirt Series — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L14 4 H20 L10 28 Z" fill="#ff5a1f"/><path d="M14 28 L24 4 H30 L20 28 Z" fill="#f2f0ec"/></svg>
+      <span>
+        <span class="brand-name">SUPER<span>DIRT</span></span>
+        <span class="brand-sub">American Super Dirt Series</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#rules">Rulebook</a>
+      <a href="#join">Join</a>
+      <a class="nav-admin" href="#admin" data-admin-open>Admin</a>
+      <a class="nav-join" href="#join" data-discord>Join Discord</a>
+    </nav>
+    <a class="btn btn-discord sm header-cta" href="#join" data-discord>Join Discord</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="speed" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+<div class="hero-copy">
+        <span class="kicker"><i class="dot-live"></i>Season 01 · Winter Swing · Sign-ups open</span>
+        <h1>
+          <span class="l1">American</span>
+          <span class="l2"><span class="sl">//</span> Super Dirt Series</span>
+        </h1>
+        <p class="lede"><strong>Winged sprint cars, clay ovals and zero assists.</strong> The American Super Dirt Series runs four divisions across eight race nights on BeamNG.drive — 410s up front, bombers in the back, slide jobs everywhere in between.</p>
+        <div class="hero-connect">
+          <button class="ip-btn" type="button" data-ip-btn></button>
+          <div class="hero-cta">
+            <a class="btn btn-discord" href="#join" data-discord>Join the Discord <span class="arw">→</span></a>
+            <a class="btn btn-ghost" href="#rules">Rulebook <span class="arw">→</span></a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="League at a glance">
+          <div class="stat"><b>20</b><span>Drivers</span></div>
+          <div class="stat"><b>08</b><span>Race nights</span></div>
+          <div class="stat"><b>04</b><span>Divisions</span></div>
+          <div class="stat"><b>01</b><span>Champion</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="League news">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <section class="section alt" id="rules">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">04 — Rulebook</p>
+          <h2 class="sec-title">How Race Night Works</h2>
+        </div>
+        <p class="sec-aside">Short version: <strong>race hard, keep it clean, clip your incidents.</strong> Stewards review everything in public before results go final.</p>
+      </div>
+      <div class="rules-grid">
+      <div class="format-card reveal">
+        <p class="format-k">Race night format</p>
+        <h3 class="format-h">Saturdays, 8 PM ET</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-time">7:45 PM</span>
+            <div><h4 class="tl-title">Lobby opens &amp; roll call</h4><p class="tl-desc">Check in on Discord voice. Missing roll call means your grid slot goes to the first reserve.</p></div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-time">8:00 PM</span>
+            <div><h4 class="tl-title">Qualifying</h4><p class="tl-desc">Ten minutes, three flying laps per class. Grid order is set from your best clean lap.</p></div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-time">8:20 PM</span>
+            <div><h4 class="tl-title">Feature races</h4><p class="tl-desc">Bombers → Street Stock → 360 Sprints → 410 Sprints, back to back. Ten-minute break before the 410 A-Main.</p></div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-time">9:45 PM</span>
+            <div><h4 class="tl-title">Stewards &amp; points</h4><p class="tl-desc">Clips reviewed live, penalties applied, results posted in <strong>#results</strong> before midnight.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="--d:90ms">
+        <p class="rules-k">On-track rules</p>
+        <ol class="rule-list">
+          <li class="rule">
+            <span class="rule-num">01</span>
+            <div><h4 class="rule-title">Clean racing first</h4><p class="rule-text">A pass is clean when the other driver can stay on track without lifting. Dive-bombs that end someone's race cost two championship points.</p></div>
+          </li>
+          <li class="rule">
+            <span class="rule-num">02</span>
+            <div><h4 class="rule-title">Contact happens</h4><p class="rule-text">Door-to-door rubbing is racing. Punting a car off the road is not. Every incident is reviewed from clips posted in <strong>#stewards</strong> within 24 hours.</p></div>
+          </li>
+          <li class="rule">
+            <span class="rule-num">03</span>
+            <div><h4 class="rule-title">Track limits</h4><p class="rule-text">Keep all four wheels inside the white lines. Three strikes in one race earns a drive-through penalty.</p></div>
+          </li>
+          <li class="rule">
+            <span class="rule-num">04</span>
+            <div><h4 class="rule-title">Damage is real</h4><p class="rule-text">Heavy damage or a dead engine is a DNF. No mid-race respawns unless you're blocking the racing line — pull off and reset.</p></div>
+          </li>
+          <li class="rule">
+            <span class="rule-num">05</span>
+            <div><h4 class="rule-title">Lobby etiquette</h4><p class="rule-text">Be in the lobby ten minutes before qualifying. One car reset is allowed before the green flag and none after it.</p></div>
+          </li>
+          <li class="rule">
+            <span class="rule-num">06</span>
+            <div><h4 class="rule-title">League pack only</h4><p class="rule-text">Aurora and LRD sprint cars plus the league car set only — no outside mods, no physics edits, no offensive liveries. Cheating is a permanent season ban.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    
+    </div>
+  </section>
+
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">05 — Get In</p>
+          <h2 class="sec-title">Race Night Starts Here</h2>
+        </div>
+        <p class="sec-aside">Two clicks: <strong>connect to the server, then hop in the Discord.</strong> Everything else — the pack, your number, the race night — lives inside.</p>
+      </div>
+      <div class="connect-grid">
+      <article class="connect-card server reveal">
+        <div class="hazard"></div>
+        <p class="cc-k">Step 01 — Server</p>
+        <h3 class="cc-h">Connect to the BeamNG server</h3>
+        <p class="cc-p">The league server runs the official pack and is live on race nights. Click the address to copy it, then paste it into BeamNG.drive under <strong>Multiplayer → Direct Connect</strong>.</p>
+        <button class="ip-btn" type="button" data-ip-btn></button>
+        <div class="chips" aria-label="Server notes">
+          <span class="chip-req">Slots open 7:45 PM ET</span>
+          <span class="chip-req">Official pack required</span>
+          <span class="chip-req">Password in Discord</span>
+        </div>
+      </article>
+      <article class="connect-card discord reveal" style="--d:80ms">
+        <p class="cc-k">Step 02 — Discord</p>
+        <h3 class="cc-h">The whole league lives in Discord</h3>
+        <p class="cc-p">The server IP, password, league pack and your grid slot are all posted inside. Bring a number and a division.</p>
+        <div class="cc-steps">
+          <div class="cc-step"><span class="n">01</span><span><b>Join the Discord</b> — invite below.</span></div>
+          <div class="cc-step"><span class="n">02</span><span><b>Grab the pack</b> — car mods and track fixes, pinned in #downloads.</span></div>
+          <div class="cc-step"><span class="n">03</span><span><b>Claim a number</b> — one division per season, first come, first served.</span></div>
+          <div class="cc-step"><span class="n">04</span><span><b>Run Thursday test night</b> — 9 PM ET, open lobby. Survive a clean race and your slot is locked.</span></div>
+        </div>
+        <div class="cc-foot">
+          <a class="btn btn-discord" href="#join" data-discord>Join the Discord <span class="arw">→</span></a>
+        </div>
+      </article>
+    </div>
+    
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="American Super Dirt Series — home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L14 4 H20 L10 28 Z" fill="#ff5a1f"/><path d="M14 28 L24 4 H30 L20 28 Z" fill="#f2f0ec"/></svg>
+        <span>
+          <span class="brand-name">SUPER<span>DIRT</span></span>
+          <span class="brand-sub">American Super Dirt Series</span>
+        </span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#rules">Rulebook</a>
+        <a href="#join">Join</a>
+        <a href="#admin" id="admin-open" class="foot-admin">Admin</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> American Super Dirt Series. Unofficial fan league — not affiliated with BeamNG GmbH.</span>
+      <span>Slide jobs are a love language.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="admin" id="admin" hidden>
+  <div class="admin-backdrop" data-admin-close></div>
+  <aside class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <header class="admin-head">
+      <div>
+        <p class="admin-k">Control tower</p>
+        <h2 class="admin-title" id="admin-title">League Admin</h2>
+      </div>
+      <button class="admin-x" type="button" data-admin-close aria-label="Close admin panel">✕</button>
+    </header>
+
+    <div class="admin-gate" id="admin-gate">
+      <p class="admin-note">Enter the league passcode to edit the server IP, Discord link, news ticker and site data. Changes publish straight to the page — no code needed.</p>
+      <form class="admin-gate-form" id="admin-gate-form" autocomplete="off">
+        <label class="af"><span>Admin passcode</span><input class="inp" type="password" id="admin-pass-input" placeholder="Passcode" required></label>
+        <button class="btn btn-primary sm" type="submit">Unlock <span class="arw">→</span></button>
+      </form>
+      <p class="admin-err" id="admin-err" hidden>Wrong passcode — try again.</p>
+    </div>
+
+    <div class="admin-body" id="admin-body" hidden>
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections">
+        <button class="atab" type="button" data-pane-btn="league" aria-pressed="true">League</button>
+        <button class="atab" type="button" data-pane-btn="ticker" aria-pressed="false">Ticker</button>
+        <button class="atab" type="button" data-pane-btn="data" aria-pressed="false">Data &amp; Publish</button>
+      </nav>
+
+      <div class="admin-panes" id="admin-panes">
+        <section class="apane" data-pane="league">
+          <label class="af"><span>BeamNG server IP — the click-to-copy button</span><input class="inp" id="af-ip" type="text" spellcheck="false" placeholder="144.217.12.86:30814"></label>
+          <label class="af"><span>Discord invite link</span><input class="inp" id="af-discord" type="url" spellcheck="false" placeholder="https://discord.gg/..."></label>
+          <label class="af"><span>Change admin passcode (blank = keep current)</span><input class="inp" id="af-pass" type="text" spellcheck="false" placeholder="New passcode"></label>
+          <p class="admin-hint">The passcode is a convenience lock that lives in the page, not a real login — it stops casual edits, nothing more. Whatever gets uploaded is what counts.</p>
+        </section>
+
+        <section class="apane" data-pane="ticker" hidden>
+          <label class="af"><span>News ticker — one headline per line</span><textarea class="inp" id="af-ticker" rows="9" spellcheck="false"></textarea></label>
+        </section>
+
+        <section class="apane" data-pane="data" hidden>
+          <div class="data-block">
+            <h3>Live updates — everyone, automatically</h3>
+            <p>Paste a free <b>Firebase Realtime Database</b> URL here and changes go live for every visitor on their next refresh — no redeploying. (Leave blank if you're fine redeploying the file below.)</p>
+            <label class="af" style="width:100%"><span>Live sync URL</span><input class="inp" id="af-sync" type="url" spellcheck="false" placeholder="https://your-project-default-rtdb.firebaseio.com"></label>
+            <p class="admin-hint">One-time setup: console.firebase.google.com → Add project → Build → <b>Realtime Database</b> → Create Database → start in test mode → Rules tab: set <code>".read": true</code> and <code>".write": true</code> → Publish. Copy the URL shown at the top of the Data tab and paste it above. After the first Apply, download the updated <code>index.html</code> below and drop it on Netlify once so visitors know the URL — after that, no more uploads.</p>
+            <button class="btn btn-primary sm" type="button" data-act="publish-live">Save &amp; publish live</button>
+          </div>
+          <div class="data-block">
+            <h3>Publish as a file</h3>
+            <p>Downloads a fresh <code>index.html</code> with everything in this panel baked in. On Netlify Drop: open your site → <b>Deploys</b> → drag the downloaded file into the deploy box (or drag the folder into app.netlify.com/drop). The change is visible to everyone after that.</p>
+            <button class="btn btn-ghost sm" type="button" data-act="download-site">Download updated index.html</button>
+          </div>
+          <div class="data-block">
+            <h3>Backup &amp; restore</h3>
+            <p>Save the league data as JSON to re-import later or drop in Discord. Importing loads a backup into the editor — hit Apply changes to publish it.</p>
+            <div class="hero-cta" style="margin-top:0">
+              <button class="btn btn-ghost sm" type="button" data-act="export-json">Export JSON</button>
+              <label class="btn btn-ghost sm file-btn">Import JSON<input type="file" id="af-import" accept=".json,application/json" hidden></label>
+            </div>
+          </div>
+          <div class="data-block">
+            <h3>Reset</h3>
+            <p>Drops the saved browser copy and restores the league data that was originally baked into this page.</p>
+            <button class="btn btn-ghost sm" type="button" data-act="reset">Reset to defaults</button>
+          </div>
+          <p class="admin-hint"><b>How saving works:</b> Apply changes always updates this browser instantly and keeps a preview copy here — that part only YOU can see. To make your friend see it when he refreshes, you need a live target: either a <b>Live sync URL</b> above (automatic from then on) or redeploy the downloaded <code>index.html</code>. If neither is set, the status after Apply says so.</p>
+        </section>
+      </div>
+
+      <footer class="admin-foot">
+        <span class="admin-status" id="admin-status" role="status"></span>
+        <button class="btn btn-ghost sm" type="button" data-admin-close>Close</button>
+        <button class="btn btn-primary sm" type="button" id="admin-apply">Apply changes</button>
+      </footer>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   AMERICAN SUPER DIRT SERIES — league data.
+   Edit by hand, or open the admin panel from the footer (passcode).
+   Publish by uploading the downloaded index.html over this file.
+   ============================================================ */
+const CONFIG = {
+  // League server address. Anyone who clicks the IP copies it, then pastes it
+  // into BeamNG.drive under Multiplayer → Direct Connect.
+  serverIp: "144.217.12.86:30814",
+
+  // Replace with the real Discord invite. Password, pack and sign-ups live inside.
+  discordUrl: "https://discord.gg/REPLACE-WITH-YOUR-INVITE",
+
+  // Passcode for the admin panel (top nav → Admin, footer → Admin, or #admin in the URL).
+  adminPass: "2011",
+
+  // Optional live sync for static hosts (Netlify/GitHub Pages): a Firebase Realtime Database URL.
+  // Set it from Admin → Data & Publish. When present, every Apply pushes the data there and
+  // visitors pick it up on refresh. Blank = data only changes when a new index.html is uploaded.
+  syncUrl: "",
+
+  // Division ids here must match the `division` values used by drivers below.
+  divisions: [
+    { id: "sprints410", name: "410 Sprints",  color: "#ff6a2b" },
+    { id: "sprints360", name: "360 Sprints",  color: "#ffd24a" },
+    { id: "street",     name: "Street Stock", color: "#c9d1dc" },
+    { id: "bombers",    name: "Bombers",      color: "#ff4d5e" }
+  ],
+
+  // startsAt = UTC instant of the green flag (8:00 PM ET = 01:00 UTC the next day).
+  // winner: null = not yet run. Fill in the winner after race night to flip the card to "Final".
+  schedule: [
+    { round: 1, title: "Season Opener",    track: "Eldora",         startsAt: "2026-11-15T01:00:00Z", winner: "Jesse Calloway" },
+    { round: 2, title: "Clay Clash",       track: "Knoxville",      startsAt: "2026-11-29T01:00:00Z", winner: "Jesse Calloway" },
+    { round: 3, title: "Florida Frost",    track: "Volusia",        startsAt: "2026-12-13T01:00:00Z", winner: "Roscoe Tanner" },
+    { round: 4, title: "Night Shift",      track: "Williams Grove", startsAt: "2026-12-27T01:00:00Z", winner: null },
+    { round: 5, title: "Outlaw 50",        track: "Lernerville",    startsAt: "2027-01-10T01:00:00Z", winner: null },
+    { round: 6, title: "Dirt Duel",        track: "Port Royal",     startsAt: "2027-01-24T01:00:00Z", winner: null },
+    { round: 7, title: "Farewell to Clay", track: "Kokomo",         startsAt: "2027-02-07T01:00:00Z", winner: null },
+    { round: 8, title: "Grand Final",      track: "Eldora",         startsAt: "2027-02-21T01:00:00Z", winner: null }
+  ],
+
+  // Season totals. `division` must match a division id above.
+  drivers: [
+    { name: "Jesse Calloway",   number: "07", team: "Highside Racing",      car: "Aurora Sprint Car",   division: "sprints410", wins: 2, podiums: 3, points: 71 },
+    { name: "Colton Breedlove", number: "4x", team: "Big Wing Racing",      car: "LRD Sprint Car",      division: "sprints410", wins: 0, podiums: 2, points: 58 },
+    { name: "Roscoe Tanner",    number: "88", team: "Slide Job Motorsports",car: "LRD Sprint Car",      division: "sprints410", wins: 1, podiums: 2, points: 49 },
+    { name: "Holly Dunmore",    number: "12", team: "Crown Motorsports",    car: "Aurora Sprint Car",   division: "sprints410", wins: 0, podiums: 1, points: 38 },
+    { name: "Mateo Quintana",   number: "33", team: "Big Wing Racing",      car: "LRD Sprint Car",      division: "sprints410", wins: 0, podiums: 1, points: 27 },
+
+    { name: "Wyatt Kessler",    number: "27", team: "Half-Mile Heroes",     car: "Aurora Sprint Car",   division: "sprints360", wins: 2, podiums: 3, points: 68 },
+    { name: "Sadie Whitlock",   number: "5w", team: "Dust Devils",          car: "LRD Sprint Car",      division: "sprints360", wins: 1, podiums: 2, points: 56 },
+    { name: "Trent Hollister",  number: "14", team: "Clay County Speed",    car: "Aurora Sprint Car",   division: "sprints360", wins: 0, podiums: 2, points: 43 },
+    { name: "Imani Brooks",     number: "22", team: "Turn 4 Racing",        car: "LRD Sprint Car",      division: "sprints360", wins: 0, podiums: 1, points: 34 },
+    { name: "Corey Vance",      number: "77", team: "Dust Devils",          car: "Aurora Sprint Car",   division: "sprints360", wins: 0, podiums: 1, points: 24 },
+
+    { name: "Buck Mabry",       number: "19", team: "Iron Mule Racing",     car: "Gavril Grand Marshal",division: "street",     wins: 2, podiums: 3, points: 65 },
+    { name: "Lacey Pruitt",     number: "44", team: "Backstretch Bandits",  car: "Bruckell LeGran",     division: "street",     wins: 1, podiums: 2, points: 49 },
+    { name: "Deacon Shaw",      number: "02", team: "County Line Racing",   car: "Soliad Wendover",     division: "street",     wins: 0, podiums: 2, points: 42 },
+    { name: "Josie Hartline",   number: "31", team: "Iron Mule Racing",     car: "Gavril Grand Marshal",division: "street",     wins: 0, podiums: 1, points: 31 },
+    { name: "Roman Petrov",     number: "58", team: "Backstretch Bandits",  car: "Bruckell LeGran",     division: "street",     wins: 0, podiums: 1, points: 23 },
+
+    { name: "Darla Finch",      number: "86", team: "Scrap Yard Saints",    car: "Bruckell LeGran",     division: "bombers",    wins: 2, podiums: 3, points: 64 },
+    { name: "Otis Rourke",      number: "13", team: "Junkyard Dogs",        car: "Soliad Wendover",     division: "bombers",    wins: 1, podiums: 2, points: 61 },
+    { name: "Kip Larson",       number: "74", team: "Scrap Yard Saints",    car: "Ibishu Pessima",      division: "bombers",    wins: 0, podiums: 2, points: 36 },
+    { name: "Nadine Hollis",    number: "21", team: "Rust Bucket Racing",   car: "Bruckell LeGran",     division: "bombers",    wins: 0, podiums: 1, points: 28 },
+    { name: "Earl Watkins",     number: "66", team: "Rust Bucket Racing",   car: "Soliad Wendover",     division: "bombers",    wins: 0, podiums: 1, points: 18 }
+  ],
+
+  // Scrolling news ticker lines (home page).
+  ticker: [
+    "R03 results — Roscoe Tanner sweeps the night at Volusia",
+    "Next up — Race night 04 · Williams Grove · Dec 26 · 8:00 PM ET",
+    "Jesse Calloway leads the 410 Sprints by 13 points",
+    "Server IP is live — click it to copy, paste it into BeamNG Multiplayer",
+    "Season 02 sign-ups open — 20 grid slots, reserve list when full",
+    "Weekly test nights — Thursdays, 9 PM ET, open server"
+  ]
+};
+
+(function () {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const pad2 = n => String(n).padStart(2, "0");
+  const clone = v => JSON.parse(JSON.stringify(v));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  const STORAGE_KEY = "asds.league.v1";
+  const DEFAULT_CONFIG = clone(CONFIG);
+  const PRISTINE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+
+  /* ---------- data overrides: published shared data + this browser's admin preview ---------- */
+  function applyOverrides(saved) {
+    if (!saved || typeof saved !== "object") return;
+    ["serverIp", "discordUrl", "adminPass"].forEach(k => {
+      if (typeof saved[k] === "string" && saved[k].trim()) CONFIG[k] = saved[k].trim();
+    });
+    if (typeof saved.syncUrl === "string") CONFIG.syncUrl = saved.syncUrl.trim();
+    const divIds = new Set(CONFIG.divisions.map(d => d.id));
+    const toInt = v => Math.max(0, Math.round(Number(v) || 0));
+    if (Array.isArray(saved.ticker)) {
+      const lines = saved.ticker.map(t => String(t).trim()).filter(Boolean);
+      if (lines.length) CONFIG.ticker = lines;
+    }
+    if (Array.isArray(saved.drivers) && saved.drivers.length) {
+      CONFIG.drivers = saved.drivers.filter(d => d && String(d.name || "").trim()).map(d => ({
+        name: String(d.name).trim(),
+        number: String(d.number || "").trim(),
+        team: String(d.team || "").trim(),
+        car: String(d.car || "").trim(),
+        division: divIds.has(d.division) ? d.division : CONFIG.divisions[0].id,
+        wins: toInt(d.wins),
+        podiums: toInt(d.podiums),
+        points: toInt(d.points)
+      }));
+    }
+    if (Array.isArray(saved.schedule) && saved.schedule.length) {
+      const rows = saved.schedule
+        .filter(r => r && !isNaN(new Date(r.startsAt)))
+        .map((r, i) => ({
+          round: i + 1,
+          title: String(r.title || "").trim(),
+          track: String(r.track || "").trim(),
+          startsAt: new Date(r.startsAt).toISOString(),
+          winner: r.winner ? String(r.winner).trim() : null
+        }));
+      if (rows.length) CONFIG.schedule = rows;
+    }
+  }
+  /* Data baked in by Admin → "Download updated index.html" sits in a comment right after <head>.
+     Read it first so an exported file really ships with the admin's edits. */
+  (function loadEmbedded() {
+    try {
+      for (const node of Array.from(document.head.childNodes)) {
+        if (node.nodeType === 8 && /^\s*asds-data:/.test(node.nodeValue || "")) {
+          applyOverrides(JSON.parse(node.nodeValue.replace(/^\s*asds-data:/, "")));
+          break;
+        }
+      }
+    } catch (e) {}
+  })();
+
+  let hasLocalSaved = false;
+  try {
+    const localSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (localSaved && typeof localSaved === "object") { hasLocalSaved = true; applyOverrides(localSaved); }
+  } catch (e) {}
+
+  /* Where live data lives. A Firebase Realtime Database URL (syncUrl) wins when set — it works on
+     static hosts like Netlify/GitHub Pages. Otherwise the bundled server.js endpoint (api/data) is
+     used when present. With neither, the data baked into this file is what visitors see. */
+  function syncEndpoint() {
+    const u = String(CONFIG.syncUrl || "").trim().replace(/\/+$/, "");
+    if (!u) return "";
+    return /\.json$/i.test(u) ? u : u + "/league.json";
+  }
+
+  /* Visitors fetch whatever the admin last published; the admin's own browser keeps its local
+     preview on top. Any failure is silent — the baked-in data stays. */
+  function loadShared() {
+    if (typeof fetch !== "function") return;
+    const ep = syncEndpoint();
+    let job = null;
+    if (ep) {
+      job = fetch(ep, { cache: "no-store" }).then(res => (res.ok ? res.json() : null));
+    } else if (location.protocol !== "file:") {
+      job = fetch("api/data", { cache: "no-store" }).then(res => (res.ok ? res.json() : null));
+    }
+    if (!job) return;
+    job.then(shared => {
+      if (!shared || typeof shared !== "object") return;
+      applyOverrides(shared);
+      if (hasLocalSaved) {
+        try { applyOverrides(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null")); } catch (e) {}
+      }
+      renderAll();
+    }).catch(() => {});
+  }
+
+  /* ---------- toast + clipboard ---------- */
+  const toastEl = $("#toast");
+  let toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+  function legacyCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* ---------- links + server IP buttons ---------- */
+  function syncLinks() {
+    $$("[data-discord]").forEach(a => { a.href = CONFIG.discordUrl; });
+  }
+
+  const IP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  function renderIpButtons() {
+    $$("[data-ip-btn]").forEach(btn => {
+      btn.classList.remove("copied");
+      btn.setAttribute("aria-label", `Copy server IP ${CONFIG.serverIp} to clipboard`);
+      btn.innerHTML = `<span class="ip-ico">${IP_SVG}</span>
+        <span class="ip-text">
+          <span class="ip-label" data-ip-label>BeamNG server IP — click to copy</span>
+          <span class="ip-addr">${esc(CONFIG.serverIp)}</span>
+        </span>
+        <span class="ip-cta" data-ip-cta>Copy IP</span>`;
+    });
+  }
+  let ipResetTimer = null;
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-ip-btn]");
+    if (!btn) return;
+    const ip = CONFIG.serverIp;
+    copyText(ip).then(ok => {
+      const label = $("[data-ip-label]", btn);
+      const cta = $("[data-ip-cta]", btn);
+      if (ok) {
+        btn.classList.add("copied");
+        label.textContent = "Copied — paste it into BeamNG Multiplayer → Direct Connect";
+        cta.textContent = "Copied";
+        toast(`Server IP copied — ${ip}`);
+      } else {
+        label.textContent = "Select and copy the address manually";
+        cta.textContent = "Select";
+        toast(`Select and copy: ${ip}`);
+      }
+      clearTimeout(ipResetTimer);
+      ipResetTimer = setTimeout(() => { if (btn.isConnected) renderIpButtons(); }, 2600);
+    });
+  });
+
+  /* ---------- ticker ---------- */
+  function renderTicker() {
+    const track = $("#ticker-track");
+    if (!track) return;
+    if (!CONFIG.ticker.length) { track.innerHTML = ""; return; }
+    const group = CONFIG.ticker.map(t => `<span class="ticker-item">${esc(t)}</span>`).join("");
+    track.innerHTML = `<div class="ticker-group">${group}</div><div class="ticker-group" aria-hidden="true">${group}</div>`;
+    track.style.animationDuration = `${Math.max(32, CONFIG.ticker.length * 7.5)}s`;
+  }
+
+  /* ---------- render everything data-driven ---------- */
+  function renderAll() {
+    syncLinks();
+    renderIpButtons();
+    renderTicker();
+  }
+
+  /* ---------- hero speed streaks (home only) ---------- */
+  function speedLines() {
+    const canvas = $("#speed");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, streaks = [], visible = true, last = performance.now();
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    function make(seed) {
+      const len = rnd(60, 260);
+      return {
+        x: seed ? rnd(-len, w) : rnd(-len - 220, -len),
+        y: rnd(0, h),
+        len,
+        speed: rnd(160, 640),
+        width: rnd(0.6, 1.8),
+        alpha: rnd(0.05, 0.2),
+        orange: Math.random() < 0.3,
+        slope: rnd(-0.16, -0.04)
+      };
+    }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth || window.innerWidth;
+      h = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(90, Math.max(34, (w * h) / 26000)));
+      streaks = Array.from({ length: count }, () => make(true));
+      if (reduce) draw(0);
+    }
+    function draw(dt) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineCap = "round";
+      for (const s of streaks) {
+        if (!reduce) s.x += s.speed * dt;
+        if (s.x - s.len > w + 60) Object.assign(s, make(false));
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.len, s.y + s.slope * s.len);
+        ctx.lineTo(s.x, s.y);
+        ctx.strokeStyle = s.orange ? `rgba(255,90,31,${s.alpha})` : `rgba(244,241,234,${s.alpha * 0.55})`;
+        ctx.lineWidth = s.width;
+        ctx.stroke();
+      }
+    }
+    function loop(t) {
+      const dt = Math.min((t - last) / 1000, 0.05);
+      last = t;
+      if (visible) draw(dt);
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(canvas);
+    }
+    resize();
+    if (!reduce) requestAnimationFrame(loop);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function bindReveal() {
+    const els = $$(".reveal:not(.in)");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(el => io.observe(el));
+  }
+
+  /* ---------- header scroll state + mobile nav ---------- */
+  function bindHeader() {
+    const header = $(".site-header");
+    if (!header) return;
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const toggle = $(".nav-toggle", header);
+    if (!toggle) return;
+    toggle.addEventListener("click", () => {
+      const open = header.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    $$(".nav a", header).forEach(a => a.addEventListener("click", () => {
+      header.classList.remove("menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && header.classList.contains("menu-open")) {
+        header.classList.remove("menu-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- helpers shared with js/admin.js ---------- */
+  function persistable() {
+    return {
+      serverIp: CONFIG.serverIp,
+      discordUrl: CONFIG.discordUrl,
+      adminPass: CONFIG.adminPass,
+      syncUrl: CONFIG.syncUrl || "",
+      divisions: CONFIG.divisions,
+      schedule: CONFIG.schedule.map(r => ({ title: r.title, track: r.track, startsAt: r.startsAt, winner: r.winner || "" })),
+      drivers: CONFIG.drivers,
+      ticker: CONFIG.ticker
+    };
+  }
+  window.League = { $, $$, pad2, clone, esc, STORAGE_KEY, DEFAULT_CONFIG, persistable, renderAll, toast, PRISTINE_HTML, syncEndpoint };
+
+  /* ---------- boot ---------- */
+  bindHeader();
+  renderAll();
+  bindReveal();
+  speedLines();
+  loadShared();
+})();
+
+(function () {
+  "use strict";
+  const { $, $$, pad2, clone, esc, STORAGE_KEY, DEFAULT_CONFIG, persistable, renderAll, PRISTINE_HTML, syncEndpoint } = window.League;
+
+  const adminEl = $("#admin");
+  if (!adminEl) return;
+
+  let adminUnlocked = false;
+  let adminDraft = null;
+  let activePane = "league";
+  let resetArmed = false;
+  let resetTimer = null;
+
+  /* server.js marks its api/data responses with X-ASDS-Server — lets the admin know live publish
+     is available here even before anything has been published. */
+  let serverLive = false;
+  if (location.protocol !== "file:" && typeof fetch === "function") {
+    fetch("api/data", { cache: "no-store" })
+      .then(res => { if (res.headers.get("x-asds-server") === "1") serverLive = true; })
+      .catch(() => {});
+  }
+
+  /* ---------- conversion helpers ---------- */
+  function setStatus(msg, kind) {
+    const el = $("#admin-status");
+    el.textContent = msg || "";
+    el.className = "admin-status" + (kind ? " " + kind : "");
+  }
+
+  function draftFromConfig() {
+    return {
+      serverIp: CONFIG.serverIp,
+      discordUrl: CONFIG.discordUrl,
+      syncUrl: CONFIG.syncUrl || "",
+      ticker: CONFIG.ticker.slice()
+    };
+  }
+
+  function openPane(name) {
+    activePane = name;
+    $$("[data-pane-btn]", adminEl).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.paneBtn === name)));
+    $$("[data-pane]", adminEl).forEach(p => { p.hidden = p.dataset.pane !== name; });
+  }
+
+  function fillDraftInputs() {
+    $("#af-ip").value = adminDraft.serverIp;
+    $("#af-discord").value = adminDraft.discordUrl;
+    $("#af-sync").value = adminDraft.syncUrl;
+    $("#af-pass").value = "";
+    $("#af-ticker").value = adminDraft.ticker.join("\n");
+  }
+  function refreshDraft() {
+    adminDraft = draftFromConfig();
+    fillDraftInputs();
+  }
+
+  /* ---------- gate ---------- */
+  function unlock() {
+    adminUnlocked = true;
+    $("#admin-err").hidden = true;
+    $("#admin-gate").hidden = true;
+    $("#admin-body").hidden = false;
+    refreshDraft();
+    openPane(activePane);
+    setStatus("");
+  }
+  $("#admin-gate-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if ($("#admin-pass-input").value === CONFIG.adminPass) {
+      unlock();
+    } else {
+      $("#admin-err").hidden = false;
+      $("#admin-pass-input").select();
+    }
+  });
+
+  /* ---------- apply ---------- */
+  async function applyDraft() {
+    if (!adminDraft) return;
+    const fail = (msg, pane, focusSel) => {
+      setStatus(msg + " Nothing applied.", "err");
+      openPane(pane);
+      if (focusSel) $(focusSel).focus();
+    };
+
+    const ip = $("#af-ip").value.trim();
+    if (!ip) { fail("Server IP can't be empty.", "league", "#af-ip"); return; }
+    const discord = $("#af-discord").value.trim();
+    if (discord && !/^https?:\/\//i.test(discord)) { fail("Discord link needs to start with https://.", "league", "#af-discord"); return; }
+    const newPass = $("#af-pass").value.trim();
+    const sync = $("#af-sync").value.trim().replace(/\/+$/, "");
+    if (sync && !/^https?:\/\//i.test(sync)) { fail("Live sync URL needs to start with https://.", "data", "#af-sync"); return; }
+
+    const ticker = $("#af-ticker").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+    CONFIG.serverIp = ip;
+    if (discord) CONFIG.discordUrl = discord;
+    if (newPass) CONFIG.adminPass = newPass;
+    CONFIG.syncUrl = sync;
+    CONFIG.ticker = ticker;
+
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable())); } catch (e) {}
+    refreshDraft();
+    renderAll();
+
+    if (syncEndpoint() || serverLive) {
+      await publishLive();
+    } else {
+      setStatus("Saved in THIS browser only — your friend won't see it yet. To show everyone: open Data & Publish → Download updated index.html and drop it on Netlify, or add a Live sync URL there (one-time setup, automatic after).", "warn");
+    }
+  }
+  $("#admin-apply").addEventListener("click", applyDraft);
+
+  /* ---------- download / export / reset ---------- */
+  function buildExportHtml() {
+    const json = JSON.stringify(persistable()).replace(/</g, "\\u003c");
+    const block = "<!--asds-data:" + json + "-->";
+    let html = PRISTINE_HTML;
+    const markerRe = /<!--asds-data:\{[\s\S]*?\}-->/;
+    if (markerRe.test(html)) html = html.replace(markerRe, () => block);
+    else html = html.replace(/<head(\s[^>]*)?>/i, m => m + "\n" + block);
+    return html;
+  }
+  function downloadFile(name, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  function downloadSite() {
+    downloadFile("index.html", buildExportHtml(), "text/html;charset=utf-8");
+    setStatus("Downloaded index.html. On Netlify: open your site → Deploys → drag the file into the deploy box. After that upload finishes, your friend's refresh shows the change.", "ok");
+  }
+  async function publishLive() {
+    const ep = syncEndpoint();
+    if (ep) {
+      setStatus("Publishing…");
+      try {
+        const res = await fetch(ep, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(persistable())
+        });
+        if (res.ok) {
+          setStatus("Published live — everyone sees the change on their next refresh. (If you just added the Live sync URL, download index.html below and drop it on Netlify once so visitors know the URL.)", "ok");
+        } else if (res.status === 401 || res.status === 403) {
+          setStatus("Firebase refused the write — in Firebase console → Realtime Database → Rules, allow \".write\": true, then try again. Nothing was published.", "err");
+        } else if (res.status === 404) {
+          setStatus("That Live sync URL doesn't look like a Realtime Database — copy the URL shown at the top of the Realtime Database → Data tab.", "err");
+        } else {
+          setStatus("Live publish failed (HTTP " + res.status + "). Nothing was published.", "err");
+        }
+      } catch (e) {
+        setStatus("Couldn't reach the Live sync URL — check it's the Firebase Realtime Database URL (ends with firebaseio.com or firebasedatabase.app) and you're online.", "err");
+      }
+      return;
+    }
+    if (serverLive && location.protocol !== "file:") {
+      setStatus("Publishing…");
+      try {
+        const res = await fetch("api/data", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pass: CONFIG.adminPass, data: persistable() })
+        });
+        if (res.ok) {
+          setStatus("Published live — everyone sees the change on their next refresh.", "ok");
+        } else if (res.status === 401 || res.status === 403) {
+          setStatus("The server rejected the passcode. Apply changes first if you just changed it, then try Publish live again.", "err");
+        } else {
+          setStatus("Publish failed (server error " + res.status + "). Nothing was changed.", "err");
+        }
+      } catch (e) {
+        setStatus("Couldn't reach the server — check it's running, or use Download updated index.html instead.", "err");
+      }
+      return;
+    }
+    setStatus("No live target yet — saved in this browser only, so your friend still sees the old data. Either paste a Live sync URL above, or download the updated index.html below and drop it on Netlify.", "warn");
+  }
+  function exportJson() {
+    downloadFile("asds-league-backup.json", JSON.stringify(persistable(), null, 2), "application/json");
+    setStatus("Exported asds-league-backup.json.", "ok");
+  }
+  function resetToDefaults() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    const d = clone(DEFAULT_CONFIG);
+    CONFIG.adminPass = d.adminPass;
+    CONFIG.serverIp = d.serverIp;
+    CONFIG.discordUrl = d.discordUrl;
+    CONFIG.syncUrl = d.syncUrl || "";
+    CONFIG.ticker = d.ticker;
+    CONFIG.schedule = d.schedule;
+    CONFIG.drivers = d.drivers;
+    refreshDraft();
+    renderAll();
+    setStatus("Reset — back to the data that was built into this page.", "ok");
+  }
+
+  /* ---------- delegated buttons ---------- */
+  adminEl.addEventListener("click", e => {
+    const paneBtn = e.target.closest("[data-pane-btn]");
+    if (paneBtn) { openPane(paneBtn.dataset.paneBtn); return; }
+    const actBtn = e.target.closest("[data-act]");
+    if (!actBtn || !adminDraft || !adminUnlocked) return;
+    const act = actBtn.dataset.act;
+    if (act === "download-site") {
+      downloadSite();
+    } else if (act === "publish-live") {
+      applyDraft();
+    } else if (act === "export-json") {
+      exportJson();
+    } else if (act === "reset") {
+      if (!resetArmed) {
+        resetArmed = true;
+        actBtn.textContent = "Click again to reset";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; actBtn.textContent = "Reset to defaults"; }, 4000);
+        setStatus("This drops your saved browser copy and restores the published data. Click again to confirm.");
+      } else {
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        actBtn.textContent = "Reset to defaults";
+        resetToDefaults();
+      }
+    }
+  });
+
+  /* ---------- import ---------- */
+  $("#af-import").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !adminDraft) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        if (!obj || typeof obj !== "object") throw new Error("bad backup");
+        if (typeof obj.serverIp === "string" && obj.serverIp.trim()) adminDraft.serverIp = obj.serverIp.trim();
+        if (typeof obj.discordUrl === "string" && obj.discordUrl.trim()) adminDraft.discordUrl = obj.discordUrl.trim();
+        if (Array.isArray(obj.ticker)) adminDraft.ticker = obj.ticker.map(t => String(t).trim()).filter(Boolean);
+        fillDraftInputs();
+        setStatus("Backup loaded into the editor — hit Apply changes to publish it.", "ok");
+      } catch (err) {
+        setStatus("That file isn't a valid league backup.", "err");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  /* ---------- drawer open / close ---------- */
+  function openAdmin() {
+    adminEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (adminUnlocked) {
+      $("#admin-gate").hidden = true;
+      $("#admin-body").hidden = false;
+      openPane(activePane);
+    } else {
+      $("#admin-gate").hidden = false;
+      $("#admin-body").hidden = true;
+      $("#admin-pass-input").value = "";
+      $("#admin-err").hidden = true;
+      if (location.hash === "#admin") setTimeout(() => $("#admin-pass-input").focus(), 80);
+    }
+  }
+  function closeAdmin() {
+    adminEl.hidden = true;
+    document.body.style.overflow = "";
+    if (location.hash === "#admin") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+  }
+  adminEl.addEventListener("click", e => { if (e.target.closest("[data-admin-close]")) closeAdmin(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !adminEl.hidden) closeAdmin(); });
+  document.addEventListener("click", e => {
+    const opener = e.target.closest("#admin-open, [data-admin-open]");
+    if (opener) { e.preventDefault(); openAdmin(); }
+  });
+  if (location.hash === "#admin") {
+    if (document.readyState === "complete") openAdmin();
+    else window.addEventListener("load", () => openAdmin(), { once: true });
+  }
+})();
+
+</script>
+</body>
+</html>
